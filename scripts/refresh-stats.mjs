@@ -4,14 +4,34 @@ import {writeFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 const user = 'Hastings37'
 const read = url => execFileSync('curl', ['-fsSL','--max-time','20','--retry','2',url], {encoding:'utf8'})
-const api = path => JSON.parse(read('https://api.github.com/' + path))
-const account = api('users/' + user)
-const repos = api('users/' + user + '/repos?per_page=100')
+// Actions supplies a repository-scoped token. Local runs can use anonymous public data.
+const token = process.env.GITHUB_TOKEN
+async function api(path, body) {
+  const url = 'https://api.github.com/' + path
+  if (!token) return JSON.parse(read(url))
+  const response = await fetch(url, {
+    method: body ? 'POST' : 'GET',
+    headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined,
+    signal: AbortSignal.timeout(30000)
+  })
+  if (!response.ok) throw new Error(`GitHub ${path} returned ${response.status}`)
+  return response.json()
+}
+
+const account = await api('users/' + user)
+const repos = []
+for (let page=1; ; page++) {
+  const batch = await api(`users/${user}/repos?type=owner&per_page=100&page=${page}`)
+  repos.push(...batch.filter(repo => !repo.private))
+  if (batch.length < 100) break
+}
 assert.equal(account.public_repos, repos.length)
+assert.equal(new Set(repos.map(r => r.id)).size, repos.length)
 const stars = repos.reduce((n,r) => n + r.stargazers_count, 0)
 const bytes = {}
 for (const repo of repos.filter(r => !r.fork)) {
-  for (const [lang, size] of Object.entries(api('repos/' + repo.full_name + '/languages'))) {
+  for (const [lang, size] of Object.entries(await api('repos/' + repo.full_name + '/languages'))) {
     bytes[lang] = (bytes[lang] || 0) + size
   }
 }
@@ -21,11 +41,35 @@ if (languages.length>6) {
   const rest = languages.splice(5)
   languages.push(['Other',rest.reduce((s,[,n])=>s+n,0)])
 }
-const calendar = read('https://github.com/users/' + user + '/contributions')
-const days = [...calendar.matchAll(/data-date="([\d-]+)"[^>]*data-level="(\d+)"/g)]
-  .map(([,date,level]) => [date,+level]).sort()
-assert(days.length >= 365 && total > 0)
-const contributions = Number(calendar.match(/([\d,]+)\s+contributions?\s+in the last year/)[1].replaceAll(',',''))
+async function activity() {
+  if (token) {
+    try {
+      const {data, errors} = await api('graphql', {
+        query: `query($login:String!) {
+          user(login:$login) { contributionsCollection { contributionCalendar {
+            totalContributions
+            weeks { contributionDays { date contributionCount } }
+          } } }
+        }`,
+        variables: {login:user}
+      })
+      if (errors?.length) throw new Error(errors[0].message)
+      const calendar = data.user.contributionsCollection.contributionCalendar
+      const days = calendar.weeks.flatMap(week =>
+        week.contributionDays.map(day => [day.date,day.contributionCount]))
+      return {days, contributions:calendar.totalContributions}
+    } catch (err) {
+      console.warn('Using the public contribution calendar instead of GraphQL.', err.message)
+    }
+  }
+  const calendar = read('https://github.com/users/' + user + '/contributions')
+  const days = [...calendar.matchAll(/data-date="([\d-]+)"[^>]*data-level="(\d+)"/g)]
+    .map(([,date,level]) => [date,+level]).sort()
+  const contributions = Number(calendar.match(/([\d,]+)\s+contributions?\s+in the last year/)[1].replaceAll(',',''))
+  return {days, contributions}
+}
+const {days, contributions} = await activity()
+assert(days.length >= 365 && total > 0 && Number.isFinite(contributions))
 const date = day => new Date(day+'T00:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'})
 const end = days.at(-1)[0]
 const active = days.filter(([,level]) => level>0).length

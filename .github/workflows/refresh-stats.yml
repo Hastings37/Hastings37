@@ -1,0 +1,49 @@
+name: Refresh GitHub stats
+
+on:
+  schedule:
+    - cron: '17 1 * * *' # 09:17 in Asia/Shanghai
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/refresh-stats.yml
+      - scripts/refresh-stats.mjs
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-stats
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'Hastings37/Hastings37' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Render desktop and mobile cards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/refresh-stats.mjs
+      - name: Validate and publish changed cards
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          for path in ('assets/stats.svg', 'assets/stats-mobile.svg'):
+              root = ET.parse(path).getroot()
+              assert root.tag == '{http://www.w3.org/2000/svg}svg'
+          PY
+          git add -- assets/stats.svg assets/stats-mobile.svg
+          if git diff --cached --quiet; then
+            echo 'Cards are already up to date.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh GitHub profile stats'
+          git push origin HEAD:main
