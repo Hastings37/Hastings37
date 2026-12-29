@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>从论文中查找代码</title>
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#19262c"/>
+      <circle cx="3" cy="3" r=".85" fill="#19262c"/>
+    </pattern>
+  </defs>
+  <path fill="#dbe9fc" d="M0 0h200v200H0z"/>
+  <circle cx="96" cy="103" r="70" fill="#90bafa"/>
+  <circle cx="96" cy="103" r="70" fill="url(#dots)" opacity=".32"/>
+  <g stroke="#18232c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(-12 95 101)">
+      <path fill="#18232c" d="M52 40h69l20 21v100H52z"/>
+      <path fill="#fdfbf4" d="M46 34h71l19 20v101H46z"/>
+      <path fill="#b4d2fb" d="M117 34v20h19z"/>
+      <path d="M59 52h40m-40 6h31" stroke-width="4"/>
+      <path d="M59 71h62m-62 6h52m-52 6h21m-21 7h21m-21 40h51m-51 6h60m-60 6h33" stroke-width="2"/>
+      <path fill="url(#dots)" stroke-width="1.8" d="M59 100h34v22H59z"/>
+      <path d="m59 118 10-10 5 4 10-10" fill="none" stroke-width="2"/>
+    </g>
+    <g transform="rotate(-7 116 105)">
+      <path d="m137 129 28 32" stroke-width="12"/>
+      <path d="m146 140 21 24" stroke-width="19"/>
+      <path d="m146 140 21 24" stroke="#679df1" stroke-width="12"/>
+      <path d="m147 137 21 24" stroke="#fdfbf4" stroke-width="2"/>
+      <circle cx="114" cy="103" r="37" fill="#18232c"/>
+      <circle cx="112" cy="100" r="37" fill="#fdfbf4"/>
+      <circle cx="112" cy="100" r="30" fill="#dbe9fc"/>
+      <path d="M89 94q4-14 20-17" fill="none" stroke="white" stroke-width="5"/>
+      <path d="m100 94-8 7 8 7m24-14 8 7-8 7m-8-20-8 26" fill="none" stroke-width="4"/>
+    </g>
+    <path d="m146 44 5-10m6 17 11-4M29 129l-9 4m14 3-6 8" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>为问答和工具调用选择路径</title>
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#19262c"/>
+      <circle cx="3" cy="3" r=".85" fill="#19262c"/>
+    </pattern>
+  </defs>
+  <path fill="#d9f0e4" d="M0 0h200v200H0z"/>
+  <circle cx="100" cy="103" r="70" fill="#80ceaf"/>
+  <circle cx="100" cy="103" r="70" fill="url(#dots)" opacity=".32"/>
+  <g stroke="#18232c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="102" cy="168" rx="41" ry="5" fill="url(#dots)" stroke="none"/>
+    <path fill="#18232c" d="M98 34h13v133H98z"/>
+    <path fill="#fdfbf4" d="M91 166V35a7 7 0 0 1 14 0v131z"/>
+    <path d="M100 147v17m-6-86h10" stroke-width="2"/>
+    <g transform="rotate(-8 100 65)">
+      <path fill="#18232c" d="M60 49h93l20 20-20 20H60z"/>
+      <path fill="#fdfbf4" d="M56 44h93l20 20-20 20H56z"/>
+      <path d="M99 64h50m-10-10 10 10-10 10" fill="none" stroke-width="4"/>
+      <path fill="#a0e1c8" d="M68 54h22v15H80l-6 6v-6h-6z" stroke-width="2.4"/>
+    </g>
+    <g transform="rotate(7 96 116)">
+      <path fill="#18232c" d="M54 100h92v40H54l-20-20z"/>
+      <path fill="#fdfbf4" d="M50 95h92v40H50l-20-20z"/>
+      <path d="M97 115H50m10-10-10 10 10 10" fill="none" stroke-width="4"/>
+      <path d="M109 122l9-9a8 8 0 0 1 9-10l-5 5 4 4 5-5a8 8 0 0 1-9 10l-9 9a3 3 0 0 1-4-4z" fill="#53ba92" stroke-width="2.4"/>
+    </g>
+    <path d="m43 55-6-10m1 19-11-4m129 68 12 1m-14 7 8 6" fill="none"/>
+  </g>
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <title>保存审查进度，从断点继续</title>
+  <defs>
+    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".85" fill="#19262c"/>
+      <circle cx="3" cy="3" r=".85" fill="#19262c"/>
+    </pattern>
+  </defs>
+  <path fill="#fce6d6" d="M0 0h200v200H0z"/>
+  <circle cx="102" cy="101" r="70" fill="#f8ad74"/>
+  <circle cx="102" cy="101" r="70" fill="url(#dots)" opacity=".32"/>
+  <g stroke="#18232c" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <g transform="rotate(10 97 97)">
+      <path fill="#18232c" d="M42 48q0-6 6-6h91l17 17v94q0 6-6 6H48q-6 0-6-6z"/>
+      <path fill="#fdfbf4" d="M36 42q0-6 6-6h91l17 17v94q0 6-6 6H42q-6 0-6-6z"/>
+      <path fill="url(#dots)" stroke="none" d="M38 79h110v72H38z"/>
+      <path fill="#18232c" d="M55 36h72v40q0 6-6 6H61q-6 0-6-6z"/>
+      <path fill="#fac298" d="M69 36h58v40q0 6-6 6H75q-6 0-6-6z"/>
+      <path fill="#18232c" d="M103 45h12v26h-12z"/>
+      <path fill="#fdfbf4" d="M51 153v-49q0-6 6-6h72q6 0 6 6v49z"/>
+      <path d="M53 104h79" stroke="#f88949" stroke-width="8"/>
+      <path d="M62 119h43m-43 9h31m-31 9h38" stroke-width="2"/>
+      <path d="M43 139h2v4h-2z" fill="#18232c"/>
+    </g>
+    <circle cx="139" cy="137" r="36" fill="#18232c"/>
+    <circle cx="136" cy="133" r="36" fill="#fdfbf4"/>
+    <path d="M157 122a24 24 0 1 1-14-12" fill="none" stroke-width="4"/>
+    <path d="m146 102 10 10-14 4zM128 122l18 11-18 11z" fill="#ed7635"/>
+    <path d="m158 48 5-11m4 20 10-4M27 100l-10-3m8 12-8 3" fill="none"/>
+  </g>
+</svg>
