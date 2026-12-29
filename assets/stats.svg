@@ -30,11 +30,11 @@
   <g transform="translate(424 0)">
   <text x="22" y="36" class="heading">Most Used Languages</text>
   <clipPath id="bar"><rect x="22" y="55" width="320" height="10" rx="5"/></clipPath>
-  <g clip-path="url(#bar)"><rect x="22" y="55" width="282.92043799520894" height="10" fill="#3572A5"/><rect x="304.92043799520894" y="55" width="15.852597853682495" height="10" fill="#3178c6"/><rect x="320.7730358488914" y="55" width="10.749824058356916" height="10" fill="#663399"/><rect x="331.52285990724835" y="55" width="6.584435503033927" height="10" fill="#f1d64b"/><rect x="338.1072954102823" y="55" width="3.4695805710400625" height="10" fill="#e34c26"/><rect x="341.57687598132236" y="55" width="0.42312401867766924" height="10" fill="#999"/></g>
-  <circle cx="28" cy="88" r="5.5" fill="#3572A5"/><text x="41" y="92" class="">Python 88.4%</text>
-  <circle cx="199" cy="88" r="5.5" fill="#3178c6"/><text x="212" y="92" class="">TypeScript 5.0%</text>
+  <g clip-path="url(#bar)"><rect x="22" y="55" width="282.1932606389403" height="10" fill="#3572A5"/><rect x="304.1932606389403" y="55" width="15.81185265238521" height="10" fill="#3178c6"/><rect x="320.0051132913255" y="55" width="10.722194281255971" height="10" fill="#663399"/><rect x="330.7273075725814" y="55" width="7.389993076814473" height="10" fill="#f1d64b"/><rect x="338.1173006493959" y="55" width="3.46066286808128" height="10" fill="#e34c26"/><rect x="341.57796351747714" y="55" width="0.42203648252278386" height="10" fill="#999"/></g>
+  <circle cx="28" cy="88" r="5.5" fill="#3572A5"/><text x="41" y="92" class="">Python 88.2%</text>
+  <circle cx="199" cy="88" r="5.5" fill="#3178c6"/><text x="212" y="92" class="">TypeScript 4.9%</text>
   <circle cx="28" cy="114" r="5.5" fill="#663399"/><text x="41" y="118" class="">CSS 3.4%</text>
-  <circle cx="199" cy="114" r="5.5" fill="#f1d64b"/><text x="212" y="118" class="">JavaScript 2.1%</text>
+  <circle cx="199" cy="114" r="5.5" fill="#f1d64b"/><text x="212" y="118" class="">JavaScript 2.3%</text>
   <circle cx="28" cy="140" r="5.5" fill="#e34c26"/><text x="41" y="144" class="">HTML 1.1%</text>
   <circle cx="199" cy="140" r="5.5" fill="#999"/><text x="212" y="144" class="">Other 0.1%</text>
   <text x="22" y="176" class="small">By bytes in public repositories, excluding forks</text></g>
