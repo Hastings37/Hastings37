@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="424" height="403" viewBox="0 0 424 403">
-  <title>GitHub activity through 2026-12-30 and most used languages</title>
+  <title>GitHub activity through 2026-12-31 and most used languages</title>
   <style>
     text {font: 500 14px 'Segoe UI',Arial,sans-serif; fill:#394451}
     .heading {font-weight:700; font-size:20px; fill:#7957d5}
@@ -26,7 +26,7 @@
     <text x="28" y="15" class="">Followers</text><text x="218" y="15" class="number">1</text></g>
   <circle cx="345" cy="98" r="41" fill="none" stroke="#b693ef" stroke-width="6"/>
   <text x="345" y="102" class="count">9</text><text x="345" y="119" class="center">repos</text>
-  <text x="24" y="176" class="small">¹ 12 months ending Dec 30, 2026</text>
+  <text x="24" y="176" class="small">¹ 12 months ending Dec 31, 2026</text>
   <g transform="translate(0 188) scale(1.16)">
   <text x="22" y="36" class="heading">Most Used Languages</text>
   <clipPath id="bar"><rect x="22" y="55" width="320" height="10" rx="5"/></clipPath>
